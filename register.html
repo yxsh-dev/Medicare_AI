@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | MEDICARE AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #080B18;
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+
+        .navbar {
+            padding: 25px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 23px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #A78BFA;
+        }
+
+        .back-link {
+            color: #AAA8BD;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: #B9A0FF;
+        }
+
+        /* Main section */
+
+        .main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 20px 60px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 440px;
+            padding: 42px;
+            background: #11152A;
+            border: 1px solid #292944;
+            border-radius: 18px;
+        }
+
+        .welcome {
+            color: #A78BFA;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #A5A5BA;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        /* Form */
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            color: #DAD8E8;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: #0B1021;
+            border: 1px solid #33334F;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input::placeholder {
+            color: #77778D;
+        }
+
+        input:focus {
+            border-color: #A78BFA;
+            box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.10);
+        }
+
+        /* Button */
+
+        .register-button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #A78BFA;
+            color: #080B18;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .register-button:hover {
+            background: #B9A0FF;
+            transform: translateY(-2px);
+        }
+
+        /* Messages */
+
+        .message {
+            font-size: 13px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .error {
+            color: #FCA5A5;
+        }
+
+        .success {
+            color: #86EFAC;
+        }
+
+        /* Footer */
+
+        .login-text {
+            text-align: center;
+            color: #A5A5BA;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        .login-text a {
+            color: #B9A0FF;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-text a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #77778D;
+            font-size: 11px;
+        }
+
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 28px 22px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="/" class="logo">
+            MEDICARE <span>AI</span>
+        </a>
+
+        <a href="/" class="back-link">
+            ← Back to Home
+        </a>
+
+    </header>
+
+
+    <main class="main">
+
+        <div class="register-container">
+
+            <p class="welcome">WELCOME TO MEDICARE AI</p>
+
+            <h1>Create your account.</h1>
+
+            <p class="subtitle">
+                Begin your journey towards better health
+                understanding with your intelligent AI companion.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <p class="message {{ category }}">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            <form action="/register" method="POST">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input
+                        type="text"
+                        name="username"
+                        placeholder="Enter your full name"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Create a password"
+                        minlength="8"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input
+                        type="password"
+                        name="confirm_password"
+                        placeholder="Re-enter your password"
+                        minlength="8"
+                        required>
+                </div>
+
+                <button type="submit" class="register-button">
+                    Create Account →
+                </button>
+
+            </form>
+
+            <p class="login-text">
+                Already have an account?
+                <a href="/login">Sign in</a>
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+        MEDICARE AI © 2026 · Your Intelligent Health Companion
+    </footer>
+
+</body>
+</html>

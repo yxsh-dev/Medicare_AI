@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MEDICARE AI | Intelligent Health Companion</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="/" class="logo">
+            <span class="logo-icon">✦</span>
+            MEDICARE<span class="purple-text">AI</span>
+        </a>
+
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+        </div>
+    </header>
+
+    <main class="hero">
+
+        <section class="hero-content">
+
+            <div class="eyebrow">
+                <span class="line"></span>
+                YOUR INTELLIGENT HEALTH COMPANION
+            </div>
+
+            <h1>
+                Your health deserves
+                <span>better understanding.</span>
+            </h1>
+
+            <p class="description">
+                Have a conversation with your AI health companion.
+                Share how you feel and receive helpful general health
+                information and guidance.
+            </p>
+
+            <button class="start-button" id="startButton">
+           
+                Get Started
+                <span>→</span>
+            </button>
+
+            <p class="small-note">
+                ✧ A smarter way to understand your health.
+            </p>
+
+        </section>
+
+        <section class="assistant-area">
+
+            <div class="orb-container">
+
+                <div class="orb-ring ring-one"></div>
+                <div class="orb-ring ring-two"></div>
+                <div class="orb-ring ring-three"></div>
+
+                <div class="orb">
+                    <div class="orb-core"></div>
+                </div>
+
+                <div class="spark spark-one"></div>
+                <div class="spark spark-two"></div>
+                <div class="spark spark-three"></div>
+
+            </div>
+
+            <div class="assistant-label">
+                <span class="status-dot"></span>
+                MEDICARE AI ASSISTANT
+            </div>
+
+            <p class="assistant-caption">
+                Intelligent care. Clear guidance.
+            </p>
+
+        </section>
+
+    </main>
+
+    <section class="features">
+
+        <article class="feature-card">
+            <div class="feature-icon">✧</div>
+            <h3>AI Health Guidance</h3>
+            <p>Explore general health information through AI.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">◉</div>
+            <h3>Natural Conversations</h3>
+            <p>Describe your symptoms in a simple conversation.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">⌁</div>
+            <h3>Private User Accounts</h3>
+            <p>Access your own account and conversation history.</p>
+        </article>
+
+    </section>
+
+    <footer>
+        <p>
+            MEDICARE AI © 2026 |
+            For general health information only.
+            Not a substitute for professional medical advice.
+        </p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
